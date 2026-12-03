@@ -24,7 +24,6 @@ public partial class MainPage : ContentPage
 
 	private async void OnSearchClicked(object? sender, EventArgs e)
 	{
-
 		movieResults.Children.Clear();
 		
     	string query = searchBar.Text;
@@ -74,12 +73,16 @@ public partial class MainPage : ContentPage
 	}
 
 	// function used internally to load info page
-	internal void infoPageLoad(TMDbLib.Objects.Search.SearchMovie movie)
+	internal void infoPageLoad(string movieName)
 	{
-		Navigation.PushModalAsync(new MauiTest.Src.Pages.InfoPage(movie, client));
+		Navigation.PushModalAsync(new InfoPage(movieName));
 	}
+    internal void CreditPage(object sender, EventArgs e)
+    {
+        Navigation.PushModalAsync(new Credit());
+    }
 
-	private string searchType = "Movies";
+    private string searchType = "Movies";
 	
 	private void OnShowsTabClicked(object sender, EventArgs e)
 	{
@@ -120,7 +123,6 @@ public partial class MainPage : ContentPage
 		}
 
 		
-
 
 		Border informationCard = new Border();
 		informationCard.Style = (Style)Application.Current.Resources["InformationCard"];
@@ -184,7 +186,7 @@ public partial class MainPage : ContentPage
 		TapGestureRecognizer infoPage = new TapGestureRecognizer();
 		infoPage.Tapped += (sender, e) =>
 		{
-			infoPageLoad(movie);
+			infoPageLoad(movie.Title);
 		};
 
 		// applying hover effect. the grid changes colour when the pointer hovers over it.
@@ -235,7 +237,6 @@ public partial class MainPage : ContentPage
 		informationCard.Content = content;
 
 		//adds the information card on the movieresults flexlayout
-
 		movieResults.Children.Add(informationCard);
 	}
 

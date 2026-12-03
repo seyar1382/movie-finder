@@ -6,7 +6,7 @@
     <!-- changed the verticalStack to grid and moved the scrollView to results only -->
     <!-- scrollview as a child needs a specific height determined by row definition in grid -->
     <Grid
-        RowDefinitions="Auto, Auto, Auto, Auto, Auto, *"
+        RowDefinitions="Auto, Auto, Auto, Auto, Auto,*, Auto"
         RowSpacing="20"
         Padding="30,0">
         <!-- <VerticalStackLayout
@@ -58,6 +58,7 @@
                 BackgroundColor="{StaticResource HoverDark}"
                 Clicked="OnShowsTabClicked"/>
         </FlexLayout>
+        
 
         <ScrollView Grid.Row="5">
             <FlexLayout 
@@ -66,6 +67,14 @@
                 JustifyContent="Center"
                 AlignItems="Stretch"/>
         </ScrollView>
+        <Button 
+            Grid.Row="6"
+            x:Name="credit" 
+            Text="Api Credit"
+            Margin="10"
+            Clicked="CreditPage"
+            BackgroundColor="{StaticResource HoverDark}"/>
+
 
         <!-- </VerticalStackLayout> -->
 
