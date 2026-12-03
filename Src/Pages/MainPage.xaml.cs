@@ -121,7 +121,6 @@ public partial class MainPage : ContentPage
 
 		
 
-		infoPageLoad(movie);
 
 		Border informationCard = new Border();
 		informationCard.Style = (Style)Application.Current.Resources["InformationCard"];
@@ -185,7 +184,7 @@ public partial class MainPage : ContentPage
 		TapGestureRecognizer infoPage = new TapGestureRecognizer();
 		infoPage.Tapped += (sender, e) =>
 		{
-			infoPageLoad(movie.Title);
+			infoPageLoad(movie);
 		};
 
 		// applying hover effect. the grid changes colour when the pointer hovers over it.
