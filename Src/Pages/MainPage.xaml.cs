@@ -24,6 +24,7 @@ public partial class MainPage : ContentPage
 
 	private async void OnSearchClicked(object? sender, EventArgs e)
 	{
+
 		movieResults.Children.Clear();
 		
     	string query = searchBar.Text;
@@ -73,9 +74,9 @@ public partial class MainPage : ContentPage
 	}
 
 	// function used internally to load info page
-	internal void infoPageLoad(string movieName)
+	internal void infoPageLoad(TMDbLib.Objects.Search.SearchMovie movie)
 	{
-		Navigation.PushModalAsync(new InfoPage(movieName));
+		Navigation.PushModalAsync(new MauiTest.Src.Pages.InfoPage(movie, client));
 	}
 
 	private string searchType = "Movies";
@@ -119,6 +120,8 @@ public partial class MainPage : ContentPage
 		}
 
 		
+
+		infoPageLoad(movie);
 
 		Border informationCard = new Border();
 		informationCard.Style = (Style)Application.Current.Resources["InformationCard"];
@@ -233,6 +236,7 @@ public partial class MainPage : ContentPage
 		informationCard.Content = content;
 
 		//adds the information card on the movieresults flexlayout
+
 		movieResults.Children.Add(informationCard);
 	}
 
