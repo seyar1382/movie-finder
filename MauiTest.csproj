@@ -73,4 +73,10 @@
 		<PackageReference Include="TMDbLib" Version="4.0.0" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <MauiXaml Update="Src\Pages\Credit.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	</ItemGroup>
+
 </Project>
