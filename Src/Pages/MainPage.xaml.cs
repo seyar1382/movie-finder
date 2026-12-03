@@ -24,7 +24,6 @@ public partial class MainPage : ContentPage
 
 	private async void OnSearchClicked(object? sender, EventArgs e)
 	{
-		infoPageLoad("test");
 
 		movieResults.Children.Clear();
 		
@@ -70,15 +69,17 @@ public partial class MainPage : ContentPage
 	}
 
 	// function used internally to load info page
-	internal void infoPageLoad(string movieName)
+	internal void infoPageLoad(TMDbLib.Objects.Search.SearchMovie movie)
 	{
-		Navigation.PushModalAsync(new MauiTest.Src.Pages.InfoPage(movieName));
+		Navigation.PushModalAsync(new MauiTest.Src.Pages.InfoPage(movie, client));
 	}
 
 
 	// function used in the creation of creating the movie cards 
 	internal async void cardCreation(TMDbLib.Objects.Search.SearchMovie movie)
 	{
+
+		infoPageLoad(movie);
 
 		Border informationCard = new Border();
 		informationCard.Style = (Style)Application.Current.Resources["InformationCard"];
@@ -121,7 +122,8 @@ public partial class MainPage : ContentPage
 
 		//creates a vertical stack
 		VerticalStackLayout movieDetails = new VerticalStackLayout();
-		movieDetails.HorizontalOptions = LayoutOptions.Fill;
+		movieDetails.MaximumWidthRequest = 370;
+		//movieDetails.HorizontalOptions = LayoutOptions.Fill;
 
 
 		//adds children to the verticall stack

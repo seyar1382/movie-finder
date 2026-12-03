@@ -3,15 +3,39 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiTest.Src.Pages.InfoPage">
 
-    <VerticalStackLayout>
+<!-->
+structure of info page c# will handle the specific info
+<!-->
+    <Grid
+        RowDefinitions="Auto, Auto, *">
         <Button
+            Grid.Row="0"
             x:Name ="backButton"
             Text = "Back"
             Clicked = "BackClick"/>
-        <ScrollView> 
-            <VerticalStackLayout>
-                
-            </VerticalStackLayout>
+        <Label 
+            x:Name ="Title"
+            Grid.Column ="1"
+            Grid.Row="1"
+
+            FontSize ="30"
+            HorizontalOptions ="Center"/>
+        <ScrollView
+            Grid.Row="2"
+            > 
+            <Grid
+                x:Name ="informationBlock">
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+            </Grid>
         </ScrollView>
-    </VerticalStackLayout>
+    </Grid>
 </ContentPage>
