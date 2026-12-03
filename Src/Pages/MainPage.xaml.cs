@@ -78,6 +78,10 @@ public partial class MainPage : ContentPage
 	{
 		Navigation.PushModalAsync(new MauiTest.Src.Pages.InfoPage(movie, client));
 	}
+    internal void CreditPage(object sender, EventArgs e)
+    {
+        Navigation.PushModalAsync(new Credit());
+    }
 
 	private string searchType = "Movies";
 	

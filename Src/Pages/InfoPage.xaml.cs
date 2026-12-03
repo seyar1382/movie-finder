@@ -2,7 +2,6 @@ using Microsoft.Maui.Layouts;
 using TMDbLib;
 using TMDbLib.Client;
 using TMDbLib.Objects.Movies;
-using Windows.Media.Capture.Core;
 namespace MauiTest.Src.Pages;
 
 public partial class InfoPage : ContentPage
