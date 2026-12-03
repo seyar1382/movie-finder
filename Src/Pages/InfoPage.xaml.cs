@@ -55,7 +55,7 @@ public partial class InfoPage : ContentPage
 		{
 			Source = string.IsNullOrEmpty(movie.PosterPath) ? "placeholder_image.jpeg" : $"https://image.tmdb.org/t/p/w500{movie.PosterPath}",
 			WidthRequest = 200,
-			Aspect = Aspect.Fill,
+			Aspect = Aspect.AspectFit,
 		};
 
 		//sets title of page to the movie title
@@ -102,8 +102,8 @@ public partial class InfoPage : ContentPage
 		Image charcterImage = new Image()
 		{
 			Source = string.IsNullOrEmpty(member.ProfilePath) ? "placeholder_image.jpeg" : $"https://image.tmdb.org/t/p/w500{member.ProfilePath}",
-			WidthRequest = 50,
-			Aspect = Aspect.Fill,
+			WidthRequest = 100,
+			Aspect = Aspect.AspectFit,
 		};
 
 		Label charcterName = new Label()
