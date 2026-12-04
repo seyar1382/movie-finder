@@ -7,8 +7,9 @@
 
     <Color x:Key="Primary">#167aac</Color>
     <Color x:Key="Background">#ede4f1</Color>
-    <Color x:Key="CardLight">#FFE0C8EB</Color>
-    <Color x:Key="HoverLight">#FFDFBCEE</Color>
+    <!-- <Color x:Key="CardLight">#FFE0C8EB</Color> -->
+    <Color x:Key="CardLight">#FFFFFEFF</Color>
+    <Color x:Key="HoverLight">#FFEBE8ED</Color>
     <!-- <Color x:Key="Primary">#512BD4</Color> -->
     <Color x:Key="PrimaryDark">#55b8e9</Color>
     <Color x:Key="BackgroundDark">#160e1a</Color>

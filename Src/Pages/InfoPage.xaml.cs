@@ -36,7 +36,7 @@ public partial class InfoPage : ContentPage
 
 		Grid infoRows = new Grid
 		{
-			ColumnDefinitions = 
+			ColumnDefinitions =
 			{
 				new ColumnDefinition {},
 				new ColumnDefinition {Width = 250}
@@ -62,10 +62,10 @@ public partial class InfoPage : ContentPage
 		Title.Text = movie.Title;
 
 		//sets the description to collume 1 to be the description
-		infoRows.Add(description,0,0);
+		infoRows.Add(description, 0, 0);
 
 		//sets the second colume to be an image
-		infoRows.Add(movieImage,1,0);
+		infoRows.Add(movieImage, 1, 0);
 
 		//adds the inforows grid to the info block grid on row 2
 		informationBlock.Add(infoRows, 0, 1);
@@ -91,7 +91,7 @@ public partial class InfoPage : ContentPage
 	{
 		Grid infoCast = new Grid
 		{
-			ColumnDefinitions = 
+			ColumnDefinitions =
 			{
 				new ColumnDefinition {Width = 100},
 				new ColumnDefinition {Width = 100},
@@ -116,9 +116,9 @@ public partial class InfoPage : ContentPage
 			Text = string.IsNullOrEmpty(member.Name) ? "No actor name found" : member.Name.ToString(),
 		};
 
-		infoCast.Add(charcterImage, 0,0);
-		infoCast.Add(charcterName, 1,0);
-		infoCast.Add(actorName, 2,0);
+		infoCast.Add(charcterImage, 0, 0);
+		infoCast.Add(charcterName, 1, 0);
+		infoCast.Add(actorName, 2, 0);
 
 
 

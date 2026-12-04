@@ -26,51 +26,50 @@ public partial class MainPage : ContentPage
 	{
 
 		movieResults.Children.Clear();
-		
-    	string query = searchBar.Text;
 
-    	if (string.IsNullOrWhiteSpace(query))
-    		return;
+		string query = searchBar.Text;
 
-    	try
-    	{
+		if (string.IsNullOrWhiteSpace(query))
+			return;
 
-				if (searchType == "Movies")
+		try
+		{
+
+			if (searchType == "Movies")
+			{
+				// Search for movies using the TMDb API
+				var movies = await client.SearchMovieAsync(query);
+
+				foreach (var movie in movies?.Results ?? [])
 				{
-					// Search for movies using the TMDb API
-					var movies = await client.SearchMovieAsync(query);
 
-					foreach (var movie in movies?.Results ?? [])
-					{
+					cardCreation(movie, null);
 
-						cardCreation(movie, null);
-				
-					}
 				}
-				else
+			}
+			else
+			{
+				// search for TV shows using the TMDb API
+				var shows = await client.SearchTvShowAsync(query);
+				foreach (var show in shows?.Results ?? [])
 				{
-					//code for tv shows for debug purposes
-					// search for TV shows using the TMDb API
-					var shows = await client.SearchTvShowAsync(query);
-					foreach (var show in shows?.Results ?? [])
-					{
-						cardCreation(null, show);
-					}	
+					cardCreation(null, show);
 				}
-				
-				
-					
-    	}
-    	catch (Exception ex)
-    	{
-    		Console.WriteLine($"ERROR: {ex.Message}");
-    	}
+			}
+
+
+
+		}
+		catch (Exception ex)
+		{
+			Console.WriteLine($"ERROR: {ex.Message}");
+		}
 	}
 
 	// going to be used to make a button?
 	internal void buttonTemplate()
 	{
-		
+
 	}
 
 	// function used internally to load info page
@@ -78,13 +77,13 @@ public partial class MainPage : ContentPage
 	{
 		Navigation.PushModalAsync(new MauiTest.Src.Pages.InfoPage(movie, client));
 	}
-    internal void CreditPage(object sender, EventArgs e)
-    {
-        Navigation.PushModalAsync(new Credit());
-    }
+	internal void CreditPage(object sender, EventArgs e)
+	{
+		Navigation.PushModalAsync(new Credit());
+	}
 
 	private string searchType = "Movies";
-	
+
 	private void OnShowsTabClicked(object sender, EventArgs e)
 	{
 		searchType = "TV Shows";
@@ -108,7 +107,7 @@ public partial class MainPage : ContentPage
 		String overview;
 		String posterPath;
 
-		if (movie !=null)
+		if (movie != null)
 		{
 			titleName = movie.Title;
 			rating = movie.VoteAverage.ToString("F1");
@@ -123,7 +122,7 @@ public partial class MainPage : ContentPage
 			posterPath = show.PosterPath;
 		}
 
-		
+
 
 
 		Border informationCard = new Border();
@@ -196,9 +195,9 @@ public partial class MainPage : ContentPage
 		pointer.PointerEntered += (sender, e) =>
 		{
 			// content.BackgroundColor = Color.FromArgb("#FF35213E");
-			content.BackgroundColor = 
-				Application.Current.RequestedTheme == AppTheme.Dark 
-				? (Color)Application.Current.Resources["HoverDark"] 
+			content.BackgroundColor =
+				Application.Current.RequestedTheme == AppTheme.Dark
+				? (Color)Application.Current.Resources["HoverDark"]
 				: (Color)Application.Current.Resources["HoverLight"];
 		};
 
@@ -206,26 +205,27 @@ public partial class MainPage : ContentPage
 		{
 			// content.BackgroundColor = Color.FromArgb("#FF27192E");
 			content.BackgroundColor =
-				Application.Current.RequestedTheme == AppTheme.Dark 
-				? (Color)Application.Current.Resources["Gray600"] 
+				Application.Current.RequestedTheme == AppTheme.Dark
+				? (Color)Application.Current.Resources["Gray600"]
 				: (Color)Application.Current.Resources["CardLight"];
 		};
 
 		content.GestureRecognizers.Add(infoPage);
 		content.GestureRecognizers.Add(pointer);
 
-		try{
-		var providers = await client.GetMovieWatchProvidersAsync(movie.Id);
-		var ukProviders = providers?.Results?["GB"];
-
-		foreach (var provider in ukProviders?.Buy ?? [])
+		try
 		{
-			Label movieProvider = new Label()
+			var providers = await client.GetMovieWatchProvidersAsync(movie.Id);
+			var ukProviders = providers?.Results?["GB"];
+
+			foreach (var provider in ukProviders?.Buy ?? [])
 			{
-				Text = $"Streaming on: {provider.ProviderName}"
-			};
-			movieDetails.Children.Add(movieProvider);
-		}
+				Label movieProvider = new Label()
+				{
+					Text = $"Streaming on: {provider.ProviderName}"
+				};
+				movieDetails.Children.Add(movieProvider);
+			}
 		}
 		catch (Exception ex)
 		{
@@ -235,7 +235,7 @@ public partial class MainPage : ContentPage
 		//adds the thumbnail to the grid with details next to it
 		content.Add(imageBorder, 0, 0);
 		content.Add(movieDetails, 1, 0);
-				
+
 		informationCard.Content = content;
 
 		//adds the information card on the movieresults flexlayout

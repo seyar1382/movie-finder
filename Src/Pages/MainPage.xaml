@@ -9,9 +9,6 @@
         RowDefinitions="Auto, Auto, Auto, Auto, Auto, *, Auto"
         RowSpacing="20"
         Padding="30,0">
-        <!-- <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25"> -->
 
         <Image
             Grid.Row="0"
@@ -66,15 +63,14 @@
                 JustifyContent="Center"
                 AlignItems="Stretch"/>
         </ScrollView>
+
         <Button 
             Grid.Row="6"
             x:Name="credit" 
-            Text="Api Credit"
-            Margin="10"
+            Text="Api Credits"
+            Margin="0, 0, 0, 20"
             Clicked="CreditPage"
-            BackgroundColor="{StaticResource HoverDark}"/>
-
-        <!-- </VerticalStackLayout> -->
+            BackgroundColor="{StaticResource Secondary}"/>
 
     </Grid>
 </ContentPage>
