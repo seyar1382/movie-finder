@@ -1,7 +1,7 @@
-﻿using MauiTest.Src.Pages;
+﻿using MovieFinder.Src.Pages;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace MauiTest;
+namespace MovieFinder;
 
 public partial class App : Application
 {

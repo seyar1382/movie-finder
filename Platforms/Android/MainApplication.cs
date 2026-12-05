@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Runtime;
 
-namespace MauiTest;
+namespace MovieFinder;
 
 [Application]
 public class MainApplication : MauiApplication

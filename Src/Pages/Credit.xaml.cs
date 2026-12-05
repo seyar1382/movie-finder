@@ -1,4 +1,4 @@
-namespace MauiTest.Src.Pages;
+namespace MovieFinder.Src.Pages;
 
 public partial class Credit : ContentPage
 {
