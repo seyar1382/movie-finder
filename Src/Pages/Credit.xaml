@@ -7,10 +7,24 @@
         <Button
             x:Name = "backButton"
             Text = "Back"
-            Clicked="BackClick"/>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
+            Clicked="BackClick"
+            Margin="10, 10, 10, 40" />
+        <Border
+            WidthRequest="800"
+            HorizontalOptions="Center"
+            StrokeShape="RoundRectangle 10"
+            StrokeThickness="0"
+            BackgroundColor="{StaticResource Secondary}">
+            <Label 
+                Text="This application is powered by TMDB API. All movie and TV show data is provided by TMDB. The TMDB API is free to use for non-commercial purposes. For more information, please visit the TMDB website. The streaming providers data is provided by JustWatch API. For more information, please visit the JustWatch website."
+                VerticalOptions="Center" 
+                HorizontalOptions="Center"
+                FontSize="24"
+                Padding="10" />
+        </Border>
+        <Image
+            Source="tmdb_logo.svg"
+            WidthRequest="200"
+            Margin="10" />
     </VerticalStackLayout>
 </ContentPage>
