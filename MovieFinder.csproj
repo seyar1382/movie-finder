@@ -75,4 +75,13 @@
 
 	</ItemGroup>
 
+	<ItemGroup>
+	  <ProjectReference Include="MoTV.Core\MoTV.Core.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+    <Compile Remove="MoTV.Core/**/*.cs" />
+    <Compile Remove="MoTV.Tests/**/*.cs" />
+	</ItemGroup>
+
 </Project>

@@ -4,6 +4,7 @@ using MovieFinder.Src.Pages;
 using Microsoft.Extensions.Logging;
 using Microsoft.Maui.Controls.Shapes;
 using Microsoft.Maui.Layouts;
+using MoTV.Core;
 using TMDbLib.Client;
 
 
@@ -19,7 +20,7 @@ public partial class MainPage : ContentPage
 
 		client = new TMDbClient("96b0f176afcf825ea97b650615c47a02");
 
-		motvLogo.Source = Application.Current.RequestedTheme == AppTheme.Dark ? "motv.png" : "logo_light.svg";
+		motvLogo.Source = Application.Current?.RequestedTheme == AppTheme.Dark ? "motv.png" : "logo_light.svg";
 	}
 
 	private async void OnSearchClicked(object? sender, EventArgs e)
@@ -29,13 +30,15 @@ public partial class MainPage : ContentPage
 
 		string query = searchBar.Text;
 
-		if (string.IsNullOrWhiteSpace(query))
-			return;
+		SearchQueryValidator.IsValid(query);
+
+		// if (string.IsNullOrWhiteSpace(query))
+		// 	return;
 
 		try
 		{
 
-			if (searchType == "Movies")
+			if (searchTypeSelector.CurrentType == "Movies")
 			{
 				// Search for movies using the TMDb API
 				var movies = await client.SearchMovieAsync(query);
@@ -43,7 +46,7 @@ public partial class MainPage : ContentPage
 				foreach (var movie in movies?.Results ?? [])
 				{
 
-					cardCreation(movie, null);
+					cardCreation(movie, null!);
 
 				}
 			}
@@ -53,7 +56,7 @@ public partial class MainPage : ContentPage
 				var shows = await client.SearchTvShowAsync(query);
 				foreach (var show in shows?.Results ?? [])
 				{
-					cardCreation(null, show);
+					cardCreation(null!, show);
 				}
 			}
 
@@ -82,20 +85,23 @@ public partial class MainPage : ContentPage
 		Navigation.PushModalAsync(new Credit());
 	}
 
-	private string searchType = "Movies";
+	// private string searchType = "Movies";
+	private readonly SearchTypeSelector searchTypeSelector = new();
 
 	private void OnShowsTabClicked(object sender, EventArgs e)
 	{
-		searchType = "TV Shows";
-		showTab.BackgroundColor = (Color)Application.Current.Resources["Secondary"];
-		movieTab.BackgroundColor = (Color)Application.Current.Resources["HoverDark"];
+		// searchType = "TV Shows";
+		searchTypeSelector.SelectShows();
+		showTab.BackgroundColor = (Color)Application.Current!.Resources["Secondary"];
+		movieTab.BackgroundColor = (Color)Application.Current!.Resources["HoverDark"];
 	}
 
 	private void OnMoviesTabClicked(object sender, EventArgs e)
 	{
-		searchType = "Movies";
-		showTab.BackgroundColor = (Color)Application.Current.Resources["HoverDark"];
-		movieTab.BackgroundColor = (Color)Application.Current.Resources["Secondary"];
+		// searchType = "Movies";
+		searchTypeSelector.SelectMovies();
+		showTab.BackgroundColor = (Color)Application.Current!.Resources["HoverDark"];
+		movieTab.BackgroundColor = (Color)Application.Current!.Resources["Secondary"];
 	}
 
 
@@ -109,24 +115,24 @@ public partial class MainPage : ContentPage
 
 		if (movie != null)
 		{
-			titleName = movie.Title;
+			titleName = movie.Title ?? "No title available.";
 			rating = movie.VoteAverage.ToString("F1");
-			overview = movie.Overview;
-			posterPath = movie.PosterPath;
+			overview = movie.Overview ?? "No overview available.";
+			posterPath = movie.PosterPath!;
 		}
 		else
 		{
-			titleName = show.Name;
+			titleName = show.Name ?? "No title available.";
 			rating = show.VoteAverage.ToString("F1");
-			overview = show.Overview;
-			posterPath = show.PosterPath;
+			overview = show.Overview ?? "No overview available.";
+			posterPath = show.PosterPath!;
 		}
 
 
 
 
 		Border informationCard = new Border();
-		informationCard.Style = (Style)Application.Current.Resources["InformationCard"];
+		informationCard.Style = (Style)Application.Current!.Resources["InformationCard"];
 
 		// sets the size the information cards, and taking the available space
 		FlexLayout.SetBasis(informationCard, 600);
@@ -187,7 +193,7 @@ public partial class MainPage : ContentPage
 		TapGestureRecognizer infoPage = new TapGestureRecognizer();
 		infoPage.Tapped += (sender, e) =>
 		{
-			infoPageLoad(movie);
+			infoPageLoad(movie!);
 		};
 
 		// applying hover effect. the grid changes colour when the pointer hovers over it.
@@ -215,7 +221,7 @@ public partial class MainPage : ContentPage
 
 		try
 		{
-			var providers = await client.GetMovieWatchProvidersAsync(movie.Id);
+			var providers = await client.GetMovieWatchProvidersAsync(movie!.Id);
 			var ukProviders = providers?.Results?["GB"];
 
 			foreach (var provider in ukProviders?.Buy ?? [])
