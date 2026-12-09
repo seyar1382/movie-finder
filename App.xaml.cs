@@ -1,7 +1,7 @@
-﻿using MauiTest.Src.Pages;
+﻿using MoTV.Src.Pages;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace MauiTest;
+namespace MoTV;
 
 public partial class App : Application
 {

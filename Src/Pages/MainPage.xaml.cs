@@ -1,13 +1,13 @@
 ﻿// using RestSharp;
 using System.ComponentModel;
-using MauiTest.Src.Pages;
+using MoTV.Src.Pages;
 using Microsoft.Extensions.Logging;
 using Microsoft.Maui.Controls.Shapes;
 using Microsoft.Maui.Layouts;
 using TMDbLib.Client;
 
 
-namespace MauiTest;
+namespace MoTV;
 
 public partial class MainPage : ContentPage
 {
@@ -75,7 +75,7 @@ public partial class MainPage : ContentPage
 	// function used internally to load info page
 	internal void infoPageLoad(TMDbLib.Objects.Search.SearchMovie movie)
 	{
-		Navigation.PushModalAsync(new MauiTest.Src.Pages.InfoPage(movie, client));
+		Navigation.PushModalAsync(new MoTV.Src.Pages.InfoPage(movie, client));
 	}
 	internal void CreditPage(object sender, EventArgs e)
 	{

@@ -1,8 +1,8 @@
 ﻿<maui:MauiWinUIApplication
-    x:Class="MauiTest.WinUI.App"
+    x:Class="MoTV.WinUI.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:maui="using:Microsoft.Maui"
-    xmlns:local="using:MauiTest.WinUI">
+    xmlns:local="using:MoTV.WinUI">
 
 </maui:MauiWinUIApplication>

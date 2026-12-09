@@ -1,6 +1,6 @@
 ﻿using Foundation;
 
-namespace MauiTest;
+namespace MoTV;
 
 [Register("AppDelegate")]
 public class AppDelegate : MauiUIApplicationDelegate

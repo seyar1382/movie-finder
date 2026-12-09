@@ -1,6 +1,6 @@
 using Foundation;
 
-namespace MauiTest;
+namespace MoTV;
 
 [Register("SceneDelegate")]
 public class SceneDelegate : MauiUISceneDelegate
