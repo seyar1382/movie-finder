@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
+﻿using CommunityToolkit.Maui;
 
-namespace MauiTest;
+namespace MovieFinder;
 
 public static class MauiProgram
 {
@@ -9,6 +10,7 @@ public static class MauiProgram
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
+			.UseMauiCommunityToolkitMediaElement(true)
 			.ConfigureFonts(fonts =>
 			{
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
