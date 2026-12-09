@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Runtime;
 
-namespace MoTV;
+namespace MauiTest;
 
 [Application]
 public class MainApplication : MauiApplication

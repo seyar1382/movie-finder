@@ -1,7 +1,7 @@
 ﻿using ObjCRuntime;
 using UIKit;
 
-namespace MoTV;
+namespace MauiTest;
 
 public class Program
 {

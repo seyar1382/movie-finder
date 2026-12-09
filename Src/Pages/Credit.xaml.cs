@@ -1,4 +1,4 @@
-namespace MoTV.Src.Pages;
+namespace MauiTest.Src.Pages;
 
 public partial class Credit : ContentPage
 {

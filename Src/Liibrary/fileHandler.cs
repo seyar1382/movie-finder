@@ -5,7 +5,7 @@ using System.Text;
 using Microsoft.Data.Sqlite;
 
 
-namespace MoTV.API
+namespace MovieFinder.API
 {
     class FileControl
     {
