@@ -70,7 +70,9 @@ jobs:
       #run: dotnet restore
 
     - name: Build
-      run: dotnet build MovieFinder.csproj -c release -f net10.0-windows --no-restore
+      run: dotnet build MovieFinder.csproj -c release -f:net10.0-windows10.0.19041.0 --no-restore
+    - name: upload a build artifact
+      uses: actions/upload-artifact@v3  
 
     # # Execute all unit tests in the solution
     # - name: Execute unit tests
