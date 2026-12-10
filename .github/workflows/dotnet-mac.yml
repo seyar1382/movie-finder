@@ -36,53 +36,119 @@
 # For a complete CI/CD sample to get started with GitHub Action workflows for Desktop Applications,
 # refer to https://github.com/microsoft/github-actions-for-desktop-apps
 
-name: .NET Core Desktop
+name: Movie Finder CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [main]
   pull_request:
-    branches: [ "main" ]
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
-
-  build:
-
-    strategy:
-      matrix:
-        configuration: [Debug, Release]
-
-    runs-on: macos-latest  # For a list of available runner types, refer to
-                             # https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions#jobsjob_idruns-on
-
-    env:
-      Solution_Name: movie-finder                         # Replace with your solution name, i.e. MyWpfApp.sln.
-      Test_Project_Path: MovieFinder.Test/MovieFinder.Test.csproj                 # Replace with the path to your test project, i.e. MyWpfApp.Tests\MyWpfApp.Tests.csproj.
-      # Wap_Project_Directory: your-wap-project-directory-name    # Replace with the Wap project directory relative to the solution, i.e. MyWpfApp.Package.
-      # Wap_Project_Path: your-wap-project-path                   # Replace with the path to your Wap project, i.e. MyWpf.App.Package\MyWpfApp.Package.wapproj.
+  build-and-test:
+    runs-on: macos-15
 
     steps:
-    # - name: Checkout
-    #   uses: actions/checkout@v4
-    #   with:
-    #     fetch-depth: 0
+      - name: Checkout repository
+        uses: actions/checkout@v6
+    
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+    
+      - name: Install MAUI workload
+        run: dotnet workload install maui
+    
+      - name: Restore dependencies
+        run: dotnet restore MovieFinder.csproj
+    
+      - name: Build application
+        run: >
+          dotnet build MovieFinder.csproj
+          -f net10.0-maccatalyst
+          -c Release
+          --no-restore
+  
+      - name: Run unit tests
+        run: >
+          dotnet test MovieFinder.Tests/MovieFinder.Tests.csproj
+          -c Release
+          --logger "trx;LogFileName=test-results.trx"
+  
+      - name: Publish macOS installer
+        if: github.event_name != 'pull_request'
+        run: >
+          dotnet publish MovieFinder.csproj
+          -f net10.0-maccatalyst
+          -c Release
+          -p:CreatePackage=true
+  
+      - name: Upload installer
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v6
+        with:
+          name: MovieFinder-macOS
+          path: '**/publish/*.pkg'
+          if-no-files-found: error
+  
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: MovieFinder-test-results
+          path: '**/TestResults/*.trx'
+          if-no-files-found: ignore
 
-    # Install the .NET Core workload
-    - name: Setup .NET MAUI
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: 10.0.x
 
-    # Add  MSBuild to the PATH: https://github.com/microsoft/setup-msbuild
-    # - name: Setup MSBuild.exe
-    #   uses: microsoft/setup-msbuild@v2
+# name: .NET Core Desktop
 
-    # Execute all unit tests in the solution
-    - name: Execute unit tests
-      run: dotnet test
+# on:
+#   push:
+#     branches: [ "main" ]
+#   pull_request:
+#     branches: [ "main" ]
 
-    - name: Build
-      run: dotnet build MovieFinder.csproj -c release -f net10.0-maccatalyst --no-restore
+# jobs:
+
+#   build:
+
+#     strategy:
+#       matrix:
+#         configuration: [Debug, Release]
+
+#     runs-on: macos-latest  # For a list of available runner types, refer to
+#                              # https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions#jobsjob_idruns-on
+
+#     env:
+#       Solution_Name: movie-finder                         # Replace with your solution name, i.e. MyWpfApp.sln.
+#       Test_Project_Path: MovieFinder.Test/MovieFinder.Test.csproj                 # Replace with the path to your test project, i.e. MyWpfApp.Tests\MyWpfApp.Tests.csproj.
+#       # Wap_Project_Directory: your-wap-project-directory-name    # Replace with the Wap project directory relative to the solution, i.e. MyWpfApp.Package.
+#       # Wap_Project_Path: your-wap-project-path                   # Replace with the path to your Wap project, i.e. MyWpf.App.Package\MyWpfApp.Package.wapproj.
+
+#     steps:
+#     # - name: Checkout
+#     #   uses: actions/checkout@v4
+#     #   with:
+#     #     fetch-depth: 0
+
+#     # Install the .NET Core workload
+#     - name: Setup .NET MAUI
+#       uses: actions/setup-dotnet@v4
+#       with:
+#         dotnet-version: 10.0.x
+
+#     # Add  MSBuild to the PATH: https://github.com/microsoft/setup-msbuild
+#     # - name: Setup MSBuild.exe
+#     #   uses: microsoft/setup-msbuild@v2
+
+#     # Execute all unit tests in the solution
+#     - name: Execute unit tests
+#       run: dotnet test
+
+#     - name: Build
+#       run: dotnet build MovieFinder.csproj -c release -f net10.0-maccatalyst --no-restore
 
     # Restore the application to populate the obj folder with RuntimeIdentifiers
     # - name: Restore the application
