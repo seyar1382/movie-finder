@@ -14,7 +14,7 @@
             HorizontalOptions="Center"
             StrokeShape="RoundRectangle 10"
             StrokeThickness="0"
-            BackgroundColor="{StaticResource Secondary}">
+            BackgroundColor="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource Secondary}}">
             <Label 
                 Text="This application is powered by TMDB API. All movie and TV show data is provided by TMDB. The TMDB API is free to use for non-commercial purposes. For more information, please visit the TMDB website. The streaming providers data is provided by JustWatch API. For more information, please visit the JustWatch website."
                 VerticalOptions="Center" 

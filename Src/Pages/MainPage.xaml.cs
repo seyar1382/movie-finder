@@ -35,7 +35,7 @@ public partial class MainPage : ContentPage
 		if (currentHeight >= localHight - 20000)
 		{
 			string query = searchBar.Text;
-			currentPage ++;
+			currentPage++;
 			if (searchTypeSelector.CurrentType == "Movies")
 			{
 				// Search for movies using the TMDb API
@@ -44,7 +44,7 @@ public partial class MainPage : ContentPage
 				foreach (var movie in movies?.Results ?? [])
 				{
 
-					cardCreation(movie, null);
+					cardCreation(movie, null!);
 
 				}
 			}
@@ -54,11 +54,12 @@ public partial class MainPage : ContentPage
 				var shows = await client.SearchTvShowAsync(query, currentPage);
 				foreach (var show in shows?.Results ?? [])
 				{
-					cardCreation(null, show);
+					cardCreation(null!, show);
 				}
 			}
-		};
-		
+		}
+		;
+
 
 		Debug.WriteLine(e.ScrollY, localHight.ToString());
 	}
@@ -71,7 +72,7 @@ public partial class MainPage : ContentPage
 		movieResults.Children.Clear();
 
 		currentPage = 1;
-		
+
 
 		string query = searchBar.Text;
 
@@ -115,7 +116,7 @@ public partial class MainPage : ContentPage
 	}
 
 
-	
+
 
 
 	// going to be used to make a button?
@@ -254,11 +255,11 @@ public partial class MainPage : ContentPage
 			{
 				infoPageLoad(movie!);
 			}
-			
+
 		};
 
 
-			
+
 
 
 		// applying hover effect. the grid changes colour when the pointer hovers over it.

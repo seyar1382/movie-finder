@@ -42,7 +42,7 @@ public partial class InfoPage : ContentPage
 
 		Grid infoRows = new Grid
 		{
-			ColumnDefinitions = 
+			ColumnDefinitions =
 			{
 				new ColumnDefinition {},
 				new ColumnDefinition {Width = 250}
@@ -68,15 +68,15 @@ public partial class InfoPage : ContentPage
 		Title.Text = movie.Title;
 
 		//sets the description to collume 1 to be the description
-		infoRows.Add(description,0,0);
+		infoRows.Add(description, 0, 0);
 
 		//sets the second colume to be an image
-		infoRows.Add(movieImage,1,0);
+		infoRows.Add(movieImage, 1, 0);
 
 		//adds the inforows grid to the info block grid on row 2
 		informationBlock.Add(infoRows, 0, 1);
 
-		informationBlock.Add(GetMovieImages(movie,client),0,2);
+		informationBlock.Add(GetMovieImages(movie, client), 0, 2);
 
 		//informationBlock.Add(GetMovieVideos(movie,client),0,3);
 
@@ -104,7 +104,7 @@ public partial class InfoPage : ContentPage
 	{
 
 		Border informationCard = new Border();
-		informationCard.Style = (Style)Application.Current.Resources["InformationCard"];
+		informationCard.Style = (Style)Application.Current!.Resources["InformationCard"];
 
 		Border imageBorder = new Border();
 		imageBorder.Style = (Style)Application.Current.Resources["ImageBorder"];
@@ -122,9 +122,9 @@ public partial class InfoPage : ContentPage
 
 		images.Wait();
 
-		var backdropImages = images.Result.Backdrops;
+		var backdropImages = images.Result!.Backdrops;
 
-		foreach (var backdrop in backdropImages)
+		foreach (var backdrop in backdropImages!)
 		{
 
 			Image image = new Image()
@@ -144,12 +144,12 @@ public partial class InfoPage : ContentPage
 	}
 
 
-// need to setup stuff for osx and android
+	// need to setup stuff for osx and android
 	private Border GetMovieVideos(TMDbLib.Objects.Search.SearchMovie movie, TMDbClient client)
 	{
 
 		Border informationCard = new Border();
-		informationCard.Style = (Style)Application.Current.Resources["InformationCard"];
+		informationCard.Style = (Style)Application.Current!.Resources["InformationCard"];
 
 		Border imageBorder = new Border();
 		imageBorder.Style = (Style)Application.Current.Resources["ImageBorder"];
@@ -159,7 +159,7 @@ public partial class InfoPage : ContentPage
 		ScrollView imageScroll = new ScrollView()
 		{
 			Orientation = ScrollOrientation.Horizontal,
-			Content = imageView	
+			Content = imageView
 		};
 
 		var videos = client.GetMovieVideosAsync(movie.Id);
@@ -167,9 +167,9 @@ public partial class InfoPage : ContentPage
 		//videos.Wait();
 
 
-		var movieVideo = videos.Result.Results;
+		var movieVideo = videos.Result?.Results;
 
-		foreach (var video in movieVideo)
+		foreach (var video in movieVideo!)
 		{
 			Debug.WriteLine($"https://www.youtube.com/watch?v={video.Key}");
 
@@ -193,10 +193,10 @@ public partial class InfoPage : ContentPage
 	private Border CastMemberCard(Cast member)
 	{
 
-		
+
 		Grid infoCast = new Grid
 		{
-			ColumnDefinitions = 
+			ColumnDefinitions =
 			{
 				new ColumnDefinition {Width = 100},
 				new ColumnDefinition {Width = 100},
@@ -205,7 +205,7 @@ public partial class InfoPage : ContentPage
 		};
 
 		Border informationCard = new Border();
-		informationCard.Style = (Style)Application.Current.Resources["InformationCard"];
+		informationCard.Style = (Style)Application.Current!.Resources["InformationCard"];
 
 		Image charcterImage = new Image()
 		{
@@ -224,9 +224,9 @@ public partial class InfoPage : ContentPage
 			Text = string.IsNullOrEmpty(member.Name) ? "No actor name found" : member.Name.ToString(),
 		};
 
-		infoCast.Add(charcterImage, 0,0);
-		infoCast.Add(charcterName, 1,0);
-		infoCast.Add(actorName, 2,0);
+		infoCast.Add(charcterImage, 0, 0);
+		infoCast.Add(charcterName, 1, 0);
+		infoCast.Add(actorName, 2, 0);
 
 		informationCard.Content = infoCast;
 
