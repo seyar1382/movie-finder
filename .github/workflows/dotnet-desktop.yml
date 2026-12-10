@@ -46,11 +46,7 @@ on:
 
 jobs:
 
-  build:
-
-    strategy:
-      matrix:
-        configuration: [Release]
+  build-and-test:
 
     runs-on: windows-latest  # For a list of available runner types, refer to
                              # https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions#jobsjob_idruns-on
@@ -65,12 +61,35 @@ jobs:
     - name: Install .NET MAUI
       run: dotnet workload install maui
 
+    - name: Check .NET version
+      run: dotnet --info
+
+    - name: Restore dependencies
+      run: dotnet restore MovieFinder.csproj
+
+    - name: Build Windows application
+      run: >
+        dotnet build MovieFinder.csproj
+        -f net10.0-windows10.0.19041.0
+        -c Release
+        --no-restore
+
+    - name: Run unit tests
+      run: >
+        dotnet test MovieFinder.Tests/MovieFinder.Tests.csproj
+        -c Release
+        --logger "trx;LogFileName=test-results.trx"
+
+    - name: Upload test results
+      if: always()
+      uses: actions/upload-artifact@v6
+      with:
+        name: MovieFinder-Windows-test-results
+        path: '**/TestResults/*.trx'
+        if-no-files-found: ignore
     # Add  MSBuild to the PATH: https://github.com/microsoft/setup-msbuild
     #- name: Restore dependencies
       #run: dotnet restore
-
-    - name: Build
-      run: dotnet build movie-finder/MovieFinder.csproj -c release -f:net10.0-windows10.0.19041.0 --no-restore
 
 
     # # Execute all unit tests in the solution
