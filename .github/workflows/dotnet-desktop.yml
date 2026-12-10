@@ -66,8 +66,8 @@ jobs:
       run: dotnet workload install maui
 
     # Add  MSBuild to the PATH: https://github.com/microsoft/setup-msbuild
-    - name: Restore dependencies
-      run: dotnet restore
+    #- name: Restore dependencies
+      #run: dotnet restore
 
     - name: Build
       run: dotnet build movie-finder/MovieFinder.csproj -c release -f net10.0-windows --no-restore
