@@ -70,7 +70,7 @@ jobs:
       #run: dotnet restore
 
     - name: Build
-      run: dotnet build MovieFinder.csproj -c release -f:net10.0-windows10.0.19041.0 --no-restore
+      run: dotnet build movie-finder/MovieFinder.csproj -c release -f:net10.0-windows10.0.19041.0 --no-restore
 
 
     # # Execute all unit tests in the solution
