@@ -52,6 +52,14 @@ jobs:
                              # https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions#jobsjob_idruns-on
 
     steps:
+    - name: Checkout repository
+      uses: actions/checkout@v6
+      
+    - name: List project files
+      run: |
+        Get-ChildItem -Path . -Recurse -Filter *.csproj |
+        Select-Object -ExpandProperty FullName
+          
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
