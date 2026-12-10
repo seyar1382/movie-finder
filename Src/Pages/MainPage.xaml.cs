@@ -242,10 +242,24 @@ public partial class MainPage : ContentPage
 		};
 
 		TapGestureRecognizer infoPage = new TapGestureRecognizer();
+
+
 		infoPage.Tapped += (sender, e) =>
 		{
-			infoPageLoad(movie!);
+			if (movie == null)
+			{
+				Debug.WriteLine($"Not implemented...");
+			}
+			else
+			{
+				infoPageLoad(movie!);
+			}
+			
 		};
+
+
+			
+
 
 		// applying hover effect. the grid changes colour when the pointer hovers over it.
 		PointerGestureRecognizer pointer = new PointerGestureRecognizer();
