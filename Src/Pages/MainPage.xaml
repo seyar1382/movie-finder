@@ -56,7 +56,8 @@
                 Clicked="OnShowsTabClicked"/>
         </FlexLayout>
 
-        <ScrollView Grid.Row="5">
+        <ScrollView Grid.Row="5"
+            Scrolled ="OnScroll">
             <FlexLayout 
                 x:Name="movieResults"
                 Wrap="Wrap"

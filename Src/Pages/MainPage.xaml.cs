@@ -5,6 +5,10 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Maui.Controls.Shapes;
 using Microsoft.Maui.Layouts;
 using TMDbLib.Client;
+using Microsoft.UI.Xaml.Navigation;
+using Microsoft.UI.Content;
+using System.Diagnostics;
+using TMDbLib.Objects.Movies;
 
 
 namespace MovieFinder;
@@ -12,6 +16,8 @@ namespace MovieFinder;
 public partial class MainPage : ContentPage
 {
 	private TMDbClient client;
+
+	private int currentPage = 0;
 
 	public MainPage()
 	{
@@ -22,10 +28,51 @@ public partial class MainPage : ContentPage
 		motvLogo.Source = Application.Current.RequestedTheme == AppTheme.Dark ? "motv.png" : "logo_light.svg";
 	}
 
+	async void OnScroll(object sender, ScrolledEventArgs e)
+	{
+		double localHight = movieResults.DesiredSize.Height;
+		double currentHeight = e.ScrollY;
+
+		if (currentHeight >= localHight - 2000)
+		{
+			string query = searchBar.Text;
+			currentPage ++;
+			if (searchType == "Movies")
+			{
+				// Search for movies using the TMDb API
+				var movies = await client.SearchMovieAsync(query, currentPage);
+
+				foreach (var movie in movies?.Results ?? [])
+				{
+
+					cardCreation(movie, null);
+
+				}
+			}
+			else
+			{
+				// search for TV shows using the TMDb API
+				var shows = await client.SearchTvShowAsync(query, currentPage);
+				foreach (var show in shows?.Results ?? [])
+				{
+					cardCreation(null, show);
+				}
+			}
+		};
+		
+
+		Debug.WriteLine(e.ScrollY, localHight.ToString());
+	}
+
+
 	private async void OnSearchClicked(object? sender, EventArgs e)
 	{
 
+
 		movieResults.Children.Clear();
+
+		currentPage = 1;
+		
 
 		string query = searchBar.Text;
 
@@ -66,6 +113,10 @@ public partial class MainPage : ContentPage
 		}
 	}
 
+
+	
+
+
 	// going to be used to make a button?
 	internal void buttonTemplate()
 	{
@@ -97,6 +148,8 @@ public partial class MainPage : ContentPage
 		showTab.BackgroundColor = (Color)Application.Current.Resources["HoverDark"];
 		movieTab.BackgroundColor = (Color)Application.Current.Resources["Secondary"];
 	}
+
+
 
 
 	// function used in the creation of creating the movie cards 
