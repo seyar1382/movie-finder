@@ -32,7 +32,7 @@ public partial class MainPage : ContentPage
 		double localHight = movieResults.DesiredSize.Height;
 		double currentHeight = e.ScrollY;
 
-		if (currentHeight >= localHight - 2000)
+		if (currentHeight >= localHight - 20000)
 		{
 			string query = searchBar.Text;
 			currentPage ++;
