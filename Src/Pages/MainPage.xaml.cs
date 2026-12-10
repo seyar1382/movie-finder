@@ -4,10 +4,8 @@ using MovieFinder.Src.Pages;
 using Microsoft.Extensions.Logging;
 using Microsoft.Maui.Controls.Shapes;
 using Microsoft.Maui.Layouts;
-using MoTV.Core;
+using MovieFinder.Core;
 using TMDbLib.Client;
-using Microsoft.UI.Xaml.Navigation;
-using Microsoft.UI.Content;
 using System.Diagnostics;
 using TMDbLib.Objects.Movies;
 

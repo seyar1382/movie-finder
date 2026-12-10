@@ -76,12 +76,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="MovieFinder.Core\MoTV.Core.csproj" />
+	  <ProjectReference Include="MovieFinder.Core\MovieFinder.Core.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
-    <Compile Remove="MoTV.Core/**/*.cs" />
-    <Compile Remove="MoTV.Tests/**/*.cs" />
+    <Compile Remove="MovieFinder.Core/**/*.cs" />
+    <Compile Remove="MovieFinder.Tests/**/*.cs" />
 	</ItemGroup>
 
 </Project>
