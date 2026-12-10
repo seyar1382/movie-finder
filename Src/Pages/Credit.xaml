@@ -23,7 +23,7 @@
                 Padding="10" />
         </Border>
         <Image
-            Source="tmdb_logo.svg"
+            Source="tmdb_logo.png"
             WidthRequest="200"
             Margin="10" />
     </VerticalStackLayout>

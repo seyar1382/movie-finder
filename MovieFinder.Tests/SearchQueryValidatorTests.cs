@@ -1,6 +1,6 @@
-using MoTV.Core;
+using MovieFinder.Core;
 
-namespace MoTV.Tests;
+namespace MovieFinder.Tests;
 
 [TestClass]
 public class SearchQueryValidatorTests

@@ -1,4 +1,4 @@
-namespace MoTV.Core;
+namespace MovieFinder.Core;
 
 public static class SearchQueryValidator
 {

@@ -38,7 +38,7 @@ public partial class MainPage : ContentPage
 		{
 			string query = searchBar.Text;
 			currentPage ++;
-			if (searchType == "Movies")
+			if (searchTypeSelector.CurrentType == "Movies")
 			{
 				// Search for movies using the TMDb API
 				var movies = await client.SearchMovieAsync(query, currentPage);

@@ -1,7 +1,7 @@
 ﻿<Project Sdk="MSTest.Sdk/4.5.3">
 
   <ItemGroup>
-    <ProjectReference Include="..\MoTV.Core\MoTV.Core.csproj" />
+    <ProjectReference Include="..\MovieFinder.Core\MovieFinder.Core.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

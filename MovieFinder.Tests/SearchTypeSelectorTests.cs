@@ -1,5 +1,5 @@
-﻿using MoTV.Core;
-namespace MoTV.Tests;
+﻿using MovieFinder.Core;
+namespace MovieFinder.Tests;
 
 [TestClass]
 public class SearchTypeSelectorTests
