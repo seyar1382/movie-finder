@@ -30,7 +30,7 @@ public partial class InfoPage : ContentPage
 		Task<Credits?> movieCast = client.GetMovieCreditsAsync(movie.Id);
 
 
-		List<Cast> cast = movieCast.Result.Cast;
+		List<Cast> cast = movieCast.Result?.Cast!;
 
 
 		//List<TMDbLib.Objects.General.Crew>? crew =  movieCast.Result.Crew;
