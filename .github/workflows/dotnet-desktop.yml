@@ -76,13 +76,17 @@ jobs:
       run: dotnet --info
 
     - name: Restore dependencies
-      run: dotnet restore MovieFinder.csproj
+      run: >
+        dotnet restore MovieFinder.csproj
+        -p:TargetFramework=net10.0-windows10.0.19041.0
+        -r win-x64
 
     - name: Build Windows application
       run: >
         dotnet build MovieFinder.csproj
         -f net10.0-windows10.0.19041.0
         -c Release
+        -r win-x64
         --no-restore
 
     - name: Run unit tests
