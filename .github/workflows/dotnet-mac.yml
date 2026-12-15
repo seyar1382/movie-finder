@@ -79,7 +79,7 @@ jobs:
       #   run: xcodebuild -version
     
       - name: Restore dependencies
-        run: dotnet restore MovieFinder.csproj -p:RuntimeIdentifiers=maccatalyst-x64;maccatalyst-arm64    
+        run: dotnet restore MovieFinder.csproj -p:RuntimeIdentifiers='-x64;maccatalyst-arm64'
       - name: Build application
         run: >
           dotnet build MovieFinder.csproj
@@ -97,7 +97,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: >
           dotnet publish MovieFinder.csproj
-          -r maccatalyst-x64;maccatalyst-arm64  
+          -r 'maccatalyst-x64;maccatalyst-arm64'
           -f net10.0-maccatalyst
           -c Release
           -p:CreatePackage=true
