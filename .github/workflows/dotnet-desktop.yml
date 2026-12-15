@@ -100,7 +100,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v6
       with:
-        name: MovieFinder-Windows-test-results
+        name: MovieFinder-Windows-Program
         path: '\a\movie-finder\movie-finder\MovieFinder.Tests\bin\Release\net10.0'
         if-no-files-found: warn
     
