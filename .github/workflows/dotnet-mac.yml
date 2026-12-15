@@ -108,7 +108,7 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: MovieFinder-macOS
-          path: '**/publish/*.pkg'
+          path: 'bin/Release/net10.0-maccatalyst/publish/'
           if-no-files-found: error
   
       - name: Upload test results
