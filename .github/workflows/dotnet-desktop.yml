@@ -101,7 +101,7 @@ jobs:
       uses: actions/upload-artifact@v6
       with:
         name: MovieFinder-Windows-test-results
-        path: '\a\movie-finder\movie-finder\MovieFinder.Tests\bin\Release\net10.0\'
+        path: '\a\movie-finder\movie-finder\MovieFinder.Tests\bin\Release\net10.0'
         if-no-files-found: warn
     
     # Add  MSBuild to the PATH: https://github.com/microsoft/setup-msbuild
