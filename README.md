@@ -22,11 +22,74 @@ The purpose of this program is to create a method to find new movies and TV show
 
 ## 4. Technical Requirements
 
--
+- .NET SDK 10.0.100 or newer 10.0 release
+- .NET MAUI workload
+- A TMDB account and API key
+- Platform-specific development tools:
+  - Android: Android SDK and an emulator or physical device
+  - iOS and Mac Catalyst: macOS with Xcode and Apple developer tooling
+  - Windows: Windows 10 version 1809 or later with the Windows App SDK requirements
 
 ## 5. Installation Instructions
 
+### Pre-built Windows version
+
+1. Open the latest successful [Windows build](https://github.com/seyar1382/movie-finder/actions/workflows/dotnet-desktop.yml).
+2. Select a recent workflow run completed by GitHub Actions.
+3. Download the **MovieFinder-Windows-Program** artifact.
+4. Extract the downloaded ZIP file.
+5. Launch the application executable from the extracted folder.
+
+### Build from source
+
+1. Install the .NET 10 SDK and the .NET MAUI workload:
+
+   ```bash
+   dotnet --version
+   dotnet workload install maui
+   ```
+
+2. Clone the repository and enter the project directory:
+
+   ```bash
+   git clone https://github.com/seyar1382/movie-finder.git
+   cd movie-finder
+   ```
+
+3. Restore the application and test dependencies:
+
+   ```bash
+   dotnet restore MovieFinder.csproj
+   dotnet restore MovieFinder.Tests/MovieFinder.Tests.csproj
+   ```
+
+4. On macOS or Windows, install the platform development tools listed in the Technical Requirements section. Configure a TMDB API key before running or publishing the application.
+
 ## 6. Running the Application
+
+Run the application on a connected device or emulator using the target framework for the platform:
+
+```bash
+# Android
+dotnet build MovieFinder.csproj -t:Run -f net10.0-android
+
+# iOS
+dotnet build MovieFinder.csproj -t:Run -f net10.0-ios
+
+# macOS / Mac Catalyst
+dotnet build MovieFinder.csproj -t:Run -f net10.0-maccatalyst
+
+# Windows
+dotnet build MovieFinder.csproj -t:Run -f net10.0-windows10.0.19041.0
+```
+
+In Visual Studio or Visual Studio Code, open `MovieFinder.csproj`, select a platform target and device, and start the application with debugging.
+
+To run the unit tests:
+
+```bash
+dotnet test MovieFinder.Tests/MovieFinder.Tests.csproj
+```
 
 ## 7. How to Use the Application
 
